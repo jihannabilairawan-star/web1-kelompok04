@@ -25,7 +25,7 @@ A.R.I.A. (Asisten Rak & Informasi Akademik) adalah website katalog dan pemandu l
 Buka `index.html` melalui browser atau gunakan ekstensi Live Server di VS Code.
 
 ## Anggota Kelompok
-Tambahkan nama dan NPM seluruh anggota kelompok di sini.
+1. Jihan Nabila Irawan (2510010112)
 
 ## Sumber Aset
 Cantumkan sumber gambar, audio, dan video yang digunakan di sini.
