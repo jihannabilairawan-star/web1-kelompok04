@@ -1,35 +1,268 @@
 /* CSS utama website publik */
+
 :root {
     --warna-utama: #234b68;
     --warna-latar: #f5f7fa;
     --warna-teks: #263238;
+    --warna-putih: #ffffff;
+    --warna-aksen: #dce8ef;
+    --warna-galat: #ffd9a8;
+    --font-utama: Arial, sans-serif;
 }
+
 * { box-sizing: border-box; }
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: var(--font-utama);
     color: var(--warna-teks);
     background: var(--warna-latar);
     line-height: 1.6;
 }
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Navigasi */
 header {
     position: sticky;
     top: 0;
-    background: white;
-    padding: 1rem;
+    z-index: 10;
+    background: var(--warna-putih);
+    padding: 1rem 2rem;
     box-shadow: 0 2px 8px #00000012;
 }
-nav { display: flex; flex-wrap: wrap; gap: 1rem; }
-nav a { color: var(--warna-utama); text-decoration: none; }
-main { width: min(100% - 2rem, 1100px); margin: 2rem auto; min-height: 60vh; }
-form { display: grid; gap: .7rem; max-width: 520px; }
-input, textarea, button { font: inherit; padding: .65rem; }
-textarea { min-height: 120px; }
-button { width: fit-content; cursor: pointer; }
-footer { padding: 1rem; text-align: center; background: white; }
-@media (min-width: 768px) {
-    main { margin-top: 3rem; }
+
+nav {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
-@media (min-width: 1280px) {
-    main { width: min(100% - 4rem, 1180px); }
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: var(--warna-utama);
+    text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+    font-weight: bold;
+    border-bottom: 2px solid var(--warna-utama);
+}
+
+.tombol-menu {
+    display: none;
+    font: inherit;
+    padding: 0.5rem 1rem;
+    color: var(--warna-utama);
+    background: var(--warna-aksen);
+    border: none;
+    border-radius: 6px;
+}
+
+/* Fokus keyboard */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #e8890c;
+    outline-offset: 2px;
+}
+
+/* Konten utama */
+main {
+    width: min(100% - 2rem, 1100px);
+    margin: 2rem auto;
+    min-height: 60vh;
+}
+
+/* Hero */
+.hero {
+    background: var(--warna-utama);
+    color: var(--warna-putih);
+    padding: 4rem 2rem;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.label {
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin: 1rem 0;
+}
+
+.subjudul { font-size: 1.2rem; }
+
+.deskripsi {
+    max-width: 650px;
+    margin: 1rem auto 2rem;
+}
+
+.tombol {
+    display: inline-block;
+    background: var(--warna-putih);
+    color: var(--warna-utama);
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Form pencarian buku */
+.form-pencarian {
+    max-width: 600px;
+    margin: 1.5rem auto;
+    text-align: left;
+}
+
+.form-pencarian label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.input-pencarian {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.input-pencarian input,
+.input-pencarian button {
+    font: inherit;
+    border: none;
+    border-radius: 6px;
+    padding: 0.8rem;
+}
+
+.input-pencarian input {
+    flex: 1;
+    min-width: 0;
+}
+
+.input-pencarian button {
+    background: var(--warna-aksen);
+    color: var(--warna-utama);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.input-pencarian button:hover { background: var(--warna-putih); }
+
+.pesan-galat {
+    color: var(--warna-galat);
+    margin: 0.5rem 0 0;
+    min-height: 1.6em;
+}
+
+/* Bagian isi: layanan, koleksi, jam buka */
+.bagian { padding: 3rem 0 0; }
+
+.judul-section {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.judul-section h2 { color: var(--warna-utama); }
+
+.daftar-kartu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.kartu {
+    background: var(--warna-putih);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+.kartu h3 { color: var(--warna-utama); }
+
+figure {
+    margin: 0;
+    text-align: center;
+}
+
+figure img {
+    width: min(100%, 220px);
+    margin: auto;
+    border-radius: 6px;
+}
+
+table {
+    width: min(100%, 600px);
+    margin: auto;
+    border-collapse: collapse;
+    background: var(--warna-putih);
+}
+
+caption {
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+th, td {
+    padding: 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--warna-aksen);
+}
+
+/* Footer */
+footer {
+    padding: 1rem;
+    text-align: center;
+    background: var(--warna-putih);
+}
+
+footer a { color: var(--warna-utama); }
+
+/* Tampilan tablet */
+@media (max-width: 768px) {
+    .daftar-kartu { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 2rem; }
+}
+
+/* Tampilan HP */
+@media (max-width: 480px) {
+    header { padding: 1rem; }
+
+    .js-menu .tombol-menu { display: block; }
+    .js-menu .menu { display: none; }
+    .js-menu .menu.terbuka { display: flex; }
+
+    .menu {
+        width: 100%;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .menu a { align-self: flex-start; }
+
+    .hero { padding: 3rem 1rem; }
+    .hero h1 { font-size: 1.8rem; }
+    .input-pencarian { flex-direction: column; }
+    .daftar-kartu { grid-template-columns: 1fr; }
 }
