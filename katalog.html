@@ -3,15 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog | Perpustakaan Prodi</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Katalog Buku - A.R.I.A.</title>
+     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <header><nav aria-label="Navigasi utama">
-        <a href="index.html">Beranda</a><a href="tentang.html">Tentang</a>
-        <a href="katalog.html" aria-current="page">Katalog</a><a href="kontak.html">Kontak</a>
-    </nav></header>
-    <main><h1>Katalog Buku</h1><p>Daftar koleksi buku perpustakaan program studi.</p></main>
-    <footer><p>&copy; 2026 Perpustakaan Program Studi</p></footer>
+    <header>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="katalog.html">Katalog</a>
+            <a href="kontak.html">Kontak</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Katalog Buku</h1>
+        <p>Cari referensi dan ketahui lokasi rak serta ketersediaan koleksi perpustakaan.</p>
+
+        <section>
+            <h2>Pencarian Buku</h2>
+            <form action="#" method="get">
+                <label for="cari">Cari Judul / Penulis:</label>
+                <input type="text" id="cari" name="cari" placeholder="Masukkan kata kunci...">
+
+                <label for="kategori">Kategori:</label>
+                <select id="kategori" name="kategori">
+                    <option value="">Semua Kategori</option>
+                    <option value="pemrograman">Pemrograman</option>
+                    <option value="jaringan">Jaringan Komputer</option>
+                    <option value="basis-data">Basis Data</option>
+                    <option value="matematika">Matematika</option>
+                </select>
+
+                <button type="submit">Cari</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Daftar Koleksi Buku</h2>
+            <table border="1" cellpadding="8" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Kode Buku</th>
+                        <th>Judul Buku</th>
+                        <th>Penulis</th>
+                        <th>Kategori</th>
+                        <th>Lokasi Rak</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>BK-001</td>
+                        <td>Pemrograman Dasar dengan C++</td>
+                        <td>Budi Raharjo</td>
+                        <td>Pemrograman</td>
+                        <td>Rak A-01</td>
+                        <td>Tersedia</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>BK-002</td>
+                        <td>Jaringan Komputer dan Packet Tracer</td>
+                        <td>Andi Susanto</td>
+                        <td>Jaringan Komputer</td>
+                        <td>Rak B-02</td>
+                        <td>Dipinjam</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>BK-003</td>
+                        <td>Sistem Basis Data Relasional</td>
+                        <td>Siti Aminah</td>
+                        <td>Basis Data</td>
+                        <td>Rak A-03</td>
+                        <td>Tersedia</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>BK-004</td>
+                        <td>Kalkulus dan Matematika Diskrit</td>
+                        <td>Rina Wijaya</td>
+                        <td>Matematika</td>
+                        <td>Rak C-01</td>
+                        <td>Tersedia</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2026 Perpustakaan Program Studi</p>
+    </footer>
 </body>
 </html>
