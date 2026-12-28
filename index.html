@@ -1,68 +1,145 @@
 <!DOCTYPE html>
+// Pertemuan 2: HTML5 dan Semantic HTML 
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beranda | Perpustakaan Prodi</title>
+    <meta name="description" content="A.R.I.A. membantu menemukan koleksi buku dan lokasi rak perpustakaan program studi.">
+    <title>Beranda | A.R.I.A. Perpustakaan</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
     <header>
         <nav aria-label="Navigasi utama">
-            <a href="index.html" aria-current="page">Beranda</a>
-            <a href="tentang.html">Tentang</a>
-            <a href="katalog.html">Katalog</a>
-            <a href="kontak.html">Kontak</a>
+            <a href="index.html" class="logo">A.R.I.A.</a>
+
+            <button type="button" class="tombol-menu" aria-expanded="false" aria-controls="menu-utama" hidden>
+                Menu
+            </button>
+
+            <div class="menu" id="menu-utama">
+                <a href="index.html" aria-current="page">Beranda</a>
+                <a href="tentang.html">Tentang</a>
+                <a href="katalog.html">Katalog</a>
+                <a href="kontak.html">Kontak</a>
+            </div>
         </nav>
     </header>
-<main>
-    <section class="hero">
-        <h1>Selamat Datang di A.R.I.A.</h1>
 
-        <h2>
-            Asisten Rak & Informasi Akademik
-        </h2>
-
-        <p>
-            Temukan buku, cari referensi, dan ketahui
-            lokasi koleksi perpustakaan dengan lebih mudah.
-        </p>
-
-        <a href="katalog.html">
-            Jelajahi Katalog
-        </a>
-    </section>
-
-    <section class="fitur">
-        <h2>Layanan Perpustakaan</h2>
-
-        <article>
-            <h3>Katalog Buku</h3>
-            <p>
-                Memudahkan mahasiswa mencari buku
-                berdasarkan judul dan kategori.
+    <main>
+        // Hero dan pencarian 
+        <section class="hero">
+            <p class="label">PERPUSTAKAAN PROGRAM STUDI</p>
+            <h1>Temukan Buku,<br>Mulai Petualangan Ilmu.</h1>
+            <p class="subjudul">Asisten Rak &amp; Informasi Akademik</p>
+            <p class="deskripsi">
+                A.R.I.A. membantu mahasiswa, dosen, dan petugas
+                perpustakaan menemukan koleksi buku serta informasi
+                lokasi rak dengan lebih mudah.
             </p>
-        </article>
 
-        <article>
-            <h3>Informasi Lokasi Rak</h3>
-            <p>
-                Membantu pengguna mengetahui lokasi
-                penyimpanan koleksi buku.
-            </p>
-        </article>
+            <form class="form-pencarian" action="katalog.html" method="get">
+                <label for="cari-buku">Cari koleksi buku</label>
+                <div class="input-pencarian">
+                    <input type="search" id="cari-buku" name="q"
+                        placeholder="Masukkan judul buku..."
+                        aria-describedby="pesan-cari" required>
+                    <button type="submit">Cari Buku</button>
+                </div>
+                <p id="pesan-cari" class="pesan-galat" aria-live="polite"></p>
+            </form>
 
-        <article>
-            <h3>Ketersediaan Buku</h3>
-            <p>
-                Menyediakan informasi mengenai
-                ketersediaan koleksi perpustakaan.
-            </p>
-        </article>
-    </section>
-</main>
+            <a href="katalog.html" class="tombol">Jelajahi Katalog</a>
+        </section>
+
+        //Layanan
+        <section class="bagian">
+            <div class="judul-section">
+                <p class="label">LAYANAN KAMI</p>
+                <h2>Jelajahi Layanan Perpustakaan</h2>
+                <p>Berbagai fasilitas untuk membantu kebutuhan informasi dan referensi akademik.</p>
+            </div>
+
+            <div class="daftar-kartu">
+                <article class="kartu">
+                    <h3>Katalog Buku</h3>
+                    <p>Cari buku berdasarkan judul dan kategori sesuai kebutuhan perkuliahan.</p>
+                </article>
+                <article class="kartu">
+                    <h3>Informasi Lokasi Rak</h3>
+                    <p>Temukan informasi lokasi penyimpanan koleksi buku di perpustakaan.</p>
+                </article>
+                <article class="kartu">
+                    <h3>Ketersediaan Buku</h3>
+                    <p>Ketahui informasi ketersediaan koleksi buku yang ingin dicari.</p>
+                </article>
+            </div>
+        </section>
+
+      //Koleksi Unggulan
+        <section class="bagian">
+            <div class="judul-section">
+                <p class="label">KOLEKSI</p>
+                <h2>Koleksi Unggulan</h2>
+            </div>
+
+            <div class="daftar-kartu">
+                <article class="kartu">
+                    <figure>
+                        <img src="assets/img/buku-web.webp" width="400" height="560"
+                            alt="Sampul biru buku Dasar Pemrograman Web">
+                        <figcaption>Rak A-01</figcaption>
+                    </figure>
+                    <h3>Dasar Pemrograman Web</h3>
+                </article>
+                <article class="kartu">
+                    <figure>
+                        <img src="assets/img/buku-data.webp" width="400" height="560"
+                            alt="Sampul hijau buku Pengantar Basis Data">
+                        <figcaption>Rak B-03</figcaption>
+                    </figure>
+                    <h3>Pengantar Basis Data</h3>
+                </article>
+                <article class="kartu">
+                    <figure>
+                        <img src="assets/img/buku-ui.webp" width="400" height="560"
+                            alt="Sampul merah bata buku Merancang Antarmuka">
+                        <figcaption>Rak C-02</figcaption>
+                    </figure>
+                    <h3>Merancang Antarmuka</h3>
+                </article>
+            </div>
+        </section>
+
+       //Jam buka perpustakaan
+        <section class="bagian">
+            <div class="judul-section">
+                <p class="label">KUNJUNGAN</p>
+                <h2>Jam Buka</h2>
+            </div>
+
+            <table>
+                <caption>Jadwal layanan perpustakaan</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Hari</th>
+                        <th scope="col">Jam (WITA)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><th scope="row">Senin - Kamis</th><td>08.00 - 16.00</td></tr>
+                    <tr><th scope="row">Jumat</th><td>08.00 - 15.00</td></tr>
+                    <tr><th scope="row">Sabtu - Minggu</th><td>Tutup</td></tr>
+                </tbody>
+            </table>
+        </section>
     </main>
-    <footer><p>&copy; 2026 Perpustakaan Program Studi</p></footer>
+
+    <footer>
+        <p>&copy; 2026 A.R.I.A. - Perpustakaan Program Studi</p>
+        <p><a href="admin/index.html">Admin</a></p>
+    </footer>
+
     <script src="assets/js/main.js"></script>
 </body>
 </html>
