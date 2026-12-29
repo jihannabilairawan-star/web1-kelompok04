@@ -29,6 +29,6 @@ Buka `index.html` melalui browser atau gunakan ekstensi Live Server di VS Code.
 2. Muhammad Alvin Abrar (2510010248)
 
 ## Sumber Aset
-Logo.png : Gemini
-Background.jpg : Pinterest
-Background (2): Pinterest
+- Logo.png : Gemini
+- Background.jpg : Pinterest
+- Background (2): Pinterest
