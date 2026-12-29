@@ -1,17 +1,126 @@
-<!DOCTYPE html>
+<!DOCTYPE html> <!-- Pertemuan 2: HTML5 dan Semantic HTML -->
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tentang | Perpustakaan Prodi</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Tentang Kami - A.R.I.A.</title>
+    <link rel="stylesheet" href="admin/css/bootstrap.min.css"> <!-- Praktikum : CSS -->
+    <style>         /* Pertemuan 5: CSS Dasar dan Selektor dan praktikum: CSS */
+        body {
+            font-family: Arial, sans-serif;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("assets/img/background.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        .container-aria {
+            max-width: 1000px;
+        }
+        .logo {
+            height: 110px;
+            margin-top: -30px;
+            margin-bottom: -30px;
+            margin-right: 15px;
+        }
+        .bg-aria {
+            background-color: #1e3a8a;
+        }
+        .text-aria {
+            color: #1e3a8a;
+        }
+        .nav-link-aria {
+            color: #1e3a8a;
+            font-weight: bold;
+        }
+        .nav-link-aria:hover,
+        .nav-link-aria.active {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+        .btn-outline-aria {
+            border-color: #1e3a8a;
+            color: #1e3a8a;
+            font-weight: bold;
+        }
+        .btn-outline-aria:hover {
+            background-color: #1e3a8a;
+            color: #ffffff;
+        }
+        .info-tambahan {
+            display: none;
+            background-color: #eff6ff;
+            border-left: 4px solid #1e3a8a;
+        }
+    </style>
 </head>
-<body>
-    <header><nav aria-label="Navigasi utama">
-        <a href="index.html">Beranda</a><a href="tentang.html" aria-current="page">Tentang</a>
-        <a href="katalog.html">Katalog</a><a href="kontak.html">Kontak</a>
-    </nav></header>
-    <main><h1>Tentang Perpustakaan</h1><p>Informasi profil dan layanan perpustakaan program studi.</p></main>
-    <footer><p>&copy; 2026 Perpustakaan Program Studi</p></footer>
+<body class="d-flex flex-column min-vh-100">
+    <header class="bg-white border-bottom py-2 px-4">
+        <nav class="navbar navbar-expand-lg navbar-light p-0"> <!-- Pertemuan 7: Navigasi dan Praktikum: Navigasi -->
+            <div class="container-fluid px-0">
+                <a class="navbar-brand p-0" href="index.html">
+                    <img src="assets/img/Logo.png" alt="Logo A.R.I.A." class="logo">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuUtama">
+                    <div class="navbar-nav gap-lg-3">
+                        <a class="nav-link nav-link-aria" href="index.html">Beranda</a>
+                        <a class="nav-link nav-link-aria active" href="tentang.html">Tentang</a>
+                        <a class="nav-link nav-link-aria" href="katalog.html">Katalog</a>
+                        <a class="nav-link nav-link-aria" href="kontak.html">Kontak</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container container-aria my-4 flex-grow-1">
+        <section class="bg-aria text-white p-4 p-md-5 rounded-3 mb-4">
+            <h1 class="h2 fw-bold mb-2">Tentang A.R.I.A.</h1>
+            <h2 class="h5 fw-normal text-white-50 mb-3">Asisten Rak &amp; Informasi Akademik</h2>
+            <p class="mb-0" style="max-width: 780px;">
+                A.R.I.A. (Asisten Rak &amp; Informasi Akademik) adalah website katalog dan pemandu lokasi rak yang dirancang untuk mempermudah
+                pencarian koleksi fisik di perpustakaan kampus maupun ruang baca lintas program studi.
+            </p>
+        </section>
+
+        <section class="card border shadow-sm mb-4">
+            <div class="card-body p-4">
+                <h2 class="h4 fw-bold text-aria mb-3">Layanan Utama</h2>
+                <ol class="mb-3 lh-lg">
+                    <li><strong>Katalog Buku:</strong> Pencarian koleksi berdasarkan judul dan kategori.</li>
+                    <li><strong>Informasi Lokasi Rak:</strong> Panduan letak fisik penyimpanan buku.</li>
+                    <li><strong>Ketersediaan Buku:</strong> Informasi status apakah buku sedang tersedia atau dipinjam.</li>
+                </ol>
+                <button type="button" class="btn btn-outline-aria" id="btnJam" onclick="tampilJam()">Lihat Jam Operasional</button>
+                <div class="info-tambahan mt-3 p-3 rounded-1 small" id="infoJam">
+                    <strong>Jam Operasional Perpustakaan:</strong><br>
+                    Senin – Jumat: 08.00 – 16.00 WITA | Sabtu &amp; Minggu: Tutup
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-top text-center py-3 text-muted small mt-auto">
+        <p class="mb-0">&copy; 2026 Perpustakaan Program Studi</p>
+    </footer>
+
+    <script src="admin/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function tampilJam() {
+            var info = document.getElementById("infoJam");
+            var tombol = document.getElementById("btnJam");
+
+            if (info.style.display === "block") {
+                info.style.display = "none";
+                tombol.innerText = "Lihat Jam Operasional";
+            } else {
+                info.style.display = "block";
+                tombol.innerText = "Sembunyikan Jam Operasional";
+            }
+        }
+    </script>
 </body>
 </html>
