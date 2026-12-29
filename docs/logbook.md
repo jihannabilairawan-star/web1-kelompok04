@@ -6,3 +6,4 @@ Catat kegiatan setiap anggota secara berkala.
 |29-12-2026|Muhammad Alvin Abrar|Membuat katalog.html|tidak ada kendala|
 |29-12-2026|Muhammad Alvin Abrar|Membuat tentang.html|tidak ada kendala|
 |29-12-2026|Muhammad Alvin Abrar|Membuat admin/laporan.html|tidak ada kendala|
+|29-12-2026|Raafi Ghozaly Irawan|Validasi kontak, tabel/filter/modal/toast data.js, override admin.css|Kendala alur Git/target commit; lanjut QA & video|
