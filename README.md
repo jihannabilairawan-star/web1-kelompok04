@@ -6,8 +6,8 @@ A.R.I.A. (Asisten Rak & Informasi Akademik) adalah website katalog dan pemandu l
 
 ## Halaman Website
 - Beranda: `index.html`
-- Tentang: `tentang.html`
-- Katalog: `katalog.html`
+- Tentang: `tentang.html` : Menampilkan profil A.R.I.A., layanan utama perpustakaan, serta tombol untuk menampilkan atau menyembunyikan jam operasional.
+- Katalog: `katalog.html` : Menampilkan program katalog pencarian buku berdasarkan judul, penulis, atau kategori, tombol reset, serta pembeda warna kartu sesuai kategori dan status buku.
 - Kontak: `kontak.html`
 
 ## Halaman Admin

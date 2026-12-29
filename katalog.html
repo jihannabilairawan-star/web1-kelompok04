@@ -1,14 +1,180 @@
-<!DOCTYPE html>
+<!DOCTYPE html> <!-- Pertemuan 2: HTML5 dan Semantic HTML -->
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Katalog Buku - A.R.I.A.</title>
-     <link rel="stylesheet" href="assets/css/style.css">
+    <style>         /* Pertemuan 5: CSS Dasar dan Selektor */
+        body {
+            font-family: Arial, sans-serif;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("assets/img/background (2).jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #dddddd;
+            padding: 10px 30px;
+        }
+        .logo {
+            height: 110px;
+            margin-top: -30px;
+            margin-bottom: -30px;
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+        nav a {
+            text-decoration: none;
+            color: #1e3a8a;
+            margin-right: 20px;
+            font-weight: bold;
+            vertical-align: middle;
+        }
+        nav a:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .banner {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .banner h1 {
+            margin: 0 0 8px 0;
+        }
+        .banner p {
+            margin: 0;
+        }
+        .pencarian {
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+        }
+        .pencarian input,
+        .pencarian select {
+            padding: 8px 10px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            margin-right: 10px;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .btn-reset {
+            padding: 8px 16px;
+            background-color: #1e3a8a;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-reset:hover {
+            background-color: #2563eb;
+        }
+        .daftar-kartu {
+            text-align: left;
+        }
+        .kartu-buku {
+            display: inline-block;
+            vertical-align: top;
+            width: 280px;
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 10px;
+            margin-right: 18px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .sampul {
+            padding: 15px;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .biru { background-color: #1e3a8a; }
+        .hijau { background-color: #115e59; }
+        .hijau-tua { background-color: #14532d; }
+        .merah { background-color: #b91c1c; }
+        .isi-kartu {
+            padding: 15px;
+        }
+        .kategori {
+            font-size: 12px;
+            color: #1e3a8a;
+            font-weight: bold;
+            margin: 0 0 5px 0;
+        }
+        .judul {
+            font-size: 16px;
+            color: #111827;
+            margin: 0 0 5px 0;
+        }
+        .penulis {
+            font-size: 13px;
+            color: #666666;
+            margin: 0 0 12px 0;
+        }
+        .rak {
+            font-size: 13px;
+            color: #333333;
+            margin: 0 0 12px 0;
+        }
+        .tersedia {
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .dipinjam {
+            background-color: #dc2626;
+            color: #ffffff;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        #pesanKosong {
+            display: none;
+            text-align: center;
+            color: #666666;
+            padding: 30px;
+            background-color: #ffffff;
+            border: 1px dashed #cccccc;
+            border-radius: 8px;
+        }
+        footer {
+            background-color: #ffffff;
+            border-top: 1px solid #dddddd;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            color: #666666;
+            font-size: 14px;
+        }
+    </style>
 </head>
 <body>
     <header>
         <nav>
+            <a href="index.html">
+                <img src="assets/img/Logo.png" alt="Logo A.R.I.A." class="logo">
+            </a>
             <a href="index.html">Beranda</a>
             <a href="tentang.html">Tentang</a>
             <a href="katalog.html">Katalog</a>
@@ -17,87 +183,133 @@
     </header>
 
     <main>
-        <h1>Katalog Buku</h1>
-        <p>Cari referensi dan ketahui lokasi rak serta ketersediaan koleksi perpustakaan.</p>
+        <div class="banner">
+            <h1>Katalog Buku</h1>
+            <p>Cari referensi, lihat lokasi rak, dan cek ketersediaan koleksi perpustakaan.</p>
+        </div>
 
-        <section>
-            <h2>Pencarian Buku</h2>
-            <form action="#" method="get">
-                <label for="cari">Cari Judul / Penulis:</label>
-                <input type="text" id="cari" name="cari" placeholder="Masukkan kata kunci...">
+        <div class="pencarian">
+            <input type="text" id="inputCari" placeholder="Cari judul atau penulis..." onkeyup="filterBuku()">
+            <select id="pilihKategori" onchange="filterBuku()">
+                <option value="">Semua Kategori</option>
+                <option value="Pemrograman">Pemrograman</option>
+                <option value="Jaringan Komputer">Jaringan Komputer</option>
+                <option value="Basis Data">Basis Data</option>
+                <option value="Matematika">Matematika</option>
+            </select>
+            <button type="button" class="btn-reset" onclick="resetPencarian()">Reset</button>
+        </div>
 
-                <label for="kategori">Kategori:</label>
-                <select id="kategori" name="kategori">
-                    <option value="">Semua Kategori</option>
-                    <option value="pemrograman">Pemrograman</option>
-                    <option value="jaringan">Jaringan Komputer</option>
-                    <option value="basis-data">Basis Data</option>
-                    <option value="matematika">Matematika</option>
-                </select>
+        <div class="daftar-kartu" id="daftarKartu">
+            <div class="kartu-buku">
+                <div class="sampul biru">BK-001</div>
+                <div class="isi-kartu">
+                    <p class="kategori">Pemrograman</p>
+                    <h3 class="judul">Pemrograman Dasar dengan C++</h3>
+                    <p class="penulis">Budi Raharjo</p>
+                    <p class="rak">Lokasi: Rak A-01</p>
+                    <span class="tersedia">Tersedia</span>
+                </div>
+            </div>
 
-                <button type="submit">Cari</button>
-            </form>
-        </section>
+            <div class="kartu-buku">
+                <div class="sampul merah">BK-002</div>
+                <div class="isi-kartu">
+                    <p class="kategori">Jaringan Komputer</p>
+                    <h3 class="judul">Jaringan Komputer dan Packet Tracer</h3>
+                    <p class="penulis">Andi Susanto</p>
+                    <p class="rak">Lokasi: Rak B-02</p>
+                    <span class="dipinjam">Dipinjam</span>
+                </div>
+            </div>
 
-        <section>
-            <h2>Daftar Koleksi Buku</h2>
-            <table border="1" cellpadding="8" cellspacing="0">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Kode Buku</th>
-                        <th>Judul Buku</th>
-                        <th>Penulis</th>
-                        <th>Kategori</th>
-                        <th>Lokasi Rak</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>BK-001</td>
-                        <td>Pemrograman Dasar dengan C++</td>
-                        <td>Budi Raharjo</td>
-                        <td>Pemrograman</td>
-                        <td>Rak A-01</td>
-                        <td>Tersedia</td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>BK-002</td>
-                        <td>Jaringan Komputer dan Packet Tracer</td>
-                        <td>Andi Susanto</td>
-                        <td>Jaringan Komputer</td>
-                        <td>Rak B-02</td>
-                        <td>Dipinjam</td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>BK-003</td>
-                        <td>Sistem Basis Data Relasional</td>
-                        <td>Siti Aminah</td>
-                        <td>Basis Data</td>
-                        <td>Rak A-03</td>
-                        <td>Tersedia</td>
-                    </tr>
-                    <tr>
-                        <td>4</td>
-                        <td>BK-004</td>
-                        <td>Kalkulus dan Matematika Diskrit</td>
-                        <td>Rina Wijaya</td>
-                        <td>Matematika</td>
-                        <td>Rak C-01</td>
-                        <td>Tersedia</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
+            <div class="kartu-buku">
+                <div class="sampul hijau">BK-003</div>
+                <div class="isi-kartu">
+                    <p class="kategori">Basis Data</p>
+                    <h3 class="judul">Sistem Basis Data Relasional</h3>
+                    <p class="penulis">Siti Aminah</p>
+                    <p class="rak">Lokasi: Rak A-03</p>
+                    <span class="tersedia">Tersedia</span>
+                </div>
+            </div>
+
+            <div class="kartu-buku">
+                <div class="sampul hijau-tua">BK-004</div>
+                <div class="isi-kartu">
+                    <p class="kategori">Matematika</p>
+                    <h3 class="judul">Kalkulus dan Matematika Diskrit</h3>
+                    <p class="penulis">Rina Wijaya</p>
+                    <p class="rak">Lokasi: Rak C-01</p>
+                    <span class="tersedia">Tersedia</span>
+                </div>
+            </div>
+
+            <div class="kartu-buku">
+                <div class="sampul biru">BK-005</div>
+                <div class="isi-kartu">
+                    <p class="kategori">Pemrograman</p>
+                    <h3 class="judul">Pengembangan Web Dasar</h3>
+                    <p class="penulis">Dimas Prakoso</p>
+                    <p class="rak">Lokasi: Rak A-02</p>
+                    <span class="tersedia">Tersedia</span>
+                </div>
+            </div>
+
+            <div class="kartu-buku">
+                <div class="sampul merah">BK-006</div>
+                <div class="isi-kartu">
+                    <p class="kategori">Jaringan Komputer</p>
+                    <h3 class="judul">Keamanan Jaringan Dasar</h3>
+                    <p class="penulis">Fajar Nugroho</p>
+                    <p class="rak">Lokasi: Rak B-04</p>
+                    <span class="dipinjam">Dipinjam</span>
+                </div>
+            </div>
+        </div>
+
+        <p id="pesanKosong">Buku tidak ditemukan.</p>
     </main>
 
     <footer>
-        <hr>
         <p>&copy; 2026 Perpustakaan Program Studi</p>
     </footer>
+
+    <script>
+        function filterBuku() {
+            var kataKunci = document.getElementById("inputCari").value.toLowerCase();
+            var kategoriPilih = document.getElementById("pilihKategori").value.toLowerCase();
+            var kartu = document.getElementsByClassName("kartu-buku");
+            var jumlahTampil = 0;
+
+            for (var i = 0; i < kartu.length; i++) {
+                var judul = kartu[i].getElementsByClassName("judul")[0].innerText.toLowerCase();
+                var penulis = kartu[i].getElementsByClassName("penulis")[0].innerText.toLowerCase();
+                var kategori = kartu[i].getElementsByClassName("kategori")[0].innerText.toLowerCase();
+
+                var cocokKata = (judul.indexOf(kataKunci) !== -1) || (penulis.indexOf(kataKunci) !== -1);
+                var cocokKategori = (kategoriPilih === "") || (kategori === kategoriPilih);
+
+                if (cocokKata && cocokKategori) {
+                    kartu[i].style.display = "inline-block";
+                    jumlahTampil++;
+                } else {
+                    kartu[i].style.display = "none";
+                }
+            }
+
+            if (jumlahTampil === 0) {
+                document.getElementById("pesanKosong").style.display = "block";
+            } else {
+                document.getElementById("pesanKosong").style.display = "none";
+            }
+        }
+
+        function resetPencarian() {
+            document.getElementById("inputCari").value = "";
+            document.getElementById("pilihKategori").value = "";
+            filterBuku();
+        }
+    </script>
 </body>
 </html>
