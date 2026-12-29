@@ -78,9 +78,19 @@
                 <div class="row g-2 mb-3">
                     <div class="col-md-6">
                         <label class="form-label fw-bold text-aria" for="search-book">Cari buku</label>
-                        <input class="form-control" id="search-book" type="search" placeholder="Judul atau penulis">
+                        <input class="form-control" id="search-book" type="search" placeholder="Cari kode, judul, atau penulis...">
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-3">
+                        <label class="form-label fw-bold text-aria" for="filter-category">Filter kategori</label>
+                        <select class="form-select" id="filter-category">
+                            <option value="">Semua kategori</option>
+                            <option value="Pemrograman">Pemrograman</option>
+                            <option value="Jaringan Komputer">Jaringan Komputer</option>
+                            <option value="Basis Data">Basis Data</option>
+                            <option value="Matematika">Matematika</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
                         <label class="form-label fw-bold text-aria" for="filter-status">Filter status</label>
                         <select class="form-select" id="filter-status">
                             <option value="">Semua status</option>
@@ -89,24 +99,73 @@
                         </select>
                     </div>
                 </div>
-                <p id="result-count" class="text-muted small mb-3" aria-live="polite">Menampilkan 3 buku</p>
+                <p id="result-count" class="text-muted small mb-3" aria-live="polite">Menampilkan 6 buku</p>
                 <div class="table-responsive">
-                    <table class="table table-bordered table-striped table-hover align-middle mb-0">
-                        <caption>Contoh data koleksi buku</caption>
+                    <table class="table table-bordered table-hover align-middle mb-0">
+                        <caption>Data koleksi buku Perpustakaan Program Studi</caption>
                         <thead class="bg-aria">
                             <tr>
+                                <th scope="col">Kode</th>
                                 <th scope="col">Judul</th>
                                 <th scope="col">Penulis</th>
+                                <th scope="col">Kategori</th>
+                                <th scope="col">Lokasi Rak</th>
                                 <th scope="col">Status</th>
                             </tr>
                         </thead>
                         <tbody id="book-list">
-                            <tr><td>Dasar Pemrograman</td><td>Andi</td><td>Tersedia</td></tr>
-                            <tr><td>Jaringan Komputer</td><td>Budi</td><td>Dipinjam</td></tr>
-                            <tr><td>Basis Data</td><td>Citra</td><td>Tersedia</td></tr>
+                            <tr>
+                                <td>BK-001</td>
+                                <td>Pemrograman Dasar dengan C++</td>
+                                <td>Budi Raharjo</td>
+                                <td>Pemrograman</td>
+                                <td>Rak A-01</td>
+                                <td><span class="badge rounded-pill bg-success-subtle text-success">Tersedia</span></td>
+                            </tr>
+                            <tr>
+                                <td>BK-002</td>
+                                <td>Jaringan Komputer dan Packet Tracer</td>
+                                <td>Andi Susanto</td>
+                                <td>Jaringan Komputer</td>
+                                <td>Rak B-02</td>
+                                <td><span class="badge rounded-pill bg-danger">Dipinjam</span></td>
+                            </tr>
+                            <tr>
+                                <td>BK-003</td>
+                                <td>Sistem Basis Data Relasional</td>
+                                <td>Siti Aminah</td>
+                                <td>Basis Data</td>
+                                <td>Rak A-03</td>
+                                <td><span class="badge rounded-pill bg-success-subtle text-success">Tersedia</span></td>
+                            </tr>
+                            <tr>
+                                <td>BK-004</td>
+                                <td>Kalkulus dan Matematika Diskrit</td>
+                                <td>Rina Wijaya</td>
+                                <td>Matematika</td>
+                                <td>Rak C-01</td>
+                                <td><span class="badge rounded-pill bg-success-subtle text-success">Tersedia</span></td>
+                            </tr>
+                            <tr>
+                                <td>BK-005</td>
+                                <td>Pengembangan Web Dasar</td>
+                                <td>Dimas Prakoso</td>
+                                <td>Pemrograman</td>
+                                <td>Rak A-02</td>
+                                <td><span class="badge rounded-pill bg-success-subtle text-success">Tersedia</span></td>
+                            </tr>
+                            <tr>
+                                <td>BK-006</td>
+                                <td>Keamanan Jaringan Dasar</td>
+                                <td>Fajar Nugroho</td>
+                                <td>Jaringan Komputer</td>
+                                <td>Rak B-04</td>
+                                <td><span class="badge rounded-pill bg-danger">Dipinjam</span></td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
+                <p id="empty-message" class="text-center text-muted py-4 mb-0 d-none">Buku tidak ditemukan.</p>
             </div>
         </section>
     </main>
