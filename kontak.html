@@ -80,33 +80,70 @@
       <p class="mb-0">Hubungi pengelola perpustakaan melalui formulir berikut.</p>
     </section>
 
-    <section class="card border shadow-sm mb-4">
-      <div class="card-body p-4">
-        <div id="form-status" class="alert d-none" role="status" aria-live="polite"></div>
+    <div class="row g-4 mb-4">
+      <div class="col-sm-5">
+        <section class="card border shadow-sm h-100">
+          <div class="card-body p-4">
+            <h2 class="h4 fw-bold text-aria mb-3">Informasi Kontak</h2>
 
-        <form id="contact-form" novalidate>
-          <div class="mb-3">
-            <label for="nama" class="form-label fw-bold text-aria">Nama</label>
-            <input id="nama" name="nama" type="text" class="form-control" required minlength="2">
-            <div class="invalid-feedback">Nama wajib diisi (minimal 2 karakter).</div>
+            <div class="mb-3">
+              <p class="fw-bold mb-1">Lokasi</p>
+              <p class="text-muted mb-0">Gedung Program Studi, Ruang Baca Lantai 2</p>
+            </div>
+
+            <div class="mb-3">
+              <p class="fw-bold mb-1">Email</p>
+              <p class="text-muted text-break mb-0">perpustakaan.prodi@kampus.ac.id</p>
+            </div>
+
+            <div class="mb-3">
+              <p class="fw-bold mb-1">Telepon / WhatsApp</p>
+              <p class="text-muted mb-0">0812-3456-7890</p>
+            </div>
+
+            <div>
+              <p class="fw-bold mb-1">Jam Operasional</p>
+              <p class="text-muted mb-0">
+                Senin &ndash; Jumat: 08.00 &ndash; 16.00 WITA<br>
+                Sabtu &amp; Minggu: Tutup
+              </p>
+            </div>
           </div>
-
-          <div class="mb-3">
-            <label for="email" class="form-label fw-bold text-aria">Email</label>
-            <input id="email" name="email" type="email" class="form-control" required>
-            <div class="invalid-feedback">Masukkan alamat email yang valid.</div>
-          </div>
-
-          <div class="mb-3">
-            <label for="pesan" class="form-label fw-bold text-aria">Pesan</label>
-            <textarea id="pesan" name="pesan" rows="4" class="form-control" required minlength="10"></textarea>
-            <div class="invalid-feedback">Pesan wajib diisi (minimal 10 karakter).</div>
-          </div>
-
-          <button type="submit" class="btn btn-aria">Kirim</button>
-        </form>
+        </section>
       </div>
-    </section>
+
+      <div class="col-sm-7">
+        <section class="card border shadow-sm h-100">
+          <div class="card-body p-4">
+            <h2 class="h4 fw-bold text-aria mb-3">Formulir Kontak</h2>
+
+            <div id="form-status" class="alert d-none" role="status" aria-live="polite"></div>
+
+            <form id="contact-form" novalidate>
+              <div class="mb-3">
+                <label for="nama" class="form-label fw-bold text-aria">Nama</label>
+                <input id="nama" name="nama" type="text" class="form-control" required minlength="2">
+                <div class="invalid-feedback">Nama wajib diisi (minimal 2 karakter).</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="email" class="form-label fw-bold text-aria">Email</label>
+                <input id="email" name="email" type="email" class="form-control" required>
+                <div class="invalid-feedback">Masukkan alamat email yang valid.</div>
+              </div>
+
+              <div class="mb-3">
+                <label for="pesan" class="form-label fw-bold text-aria">Pesan</label>
+                <textarea id="pesan" name="pesan" rows="4" class="form-control" required minlength="10"></textarea>
+                <div class="invalid-feedback">Pesan wajib diisi (minimal 10 karakter).</div>
+              </div>
+
+              <button type="submit" class="btn btn-aria">Kirim</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
   </main>
 
   <footer class="bg-white border-top text-center py-3 text-muted small mt-auto">
