@@ -32,4 +32,7 @@ Buka `index.html` melalui browser atau gunakan ekstensi Live Server di VS Code.
 ## Sumber Aset
 - Logo.png : Gemini
 - Background.jpg : Pinterest
-- Background (2): Pinterest
+- Background (2).jpg: Pinterest
+- koleksi.jpeg : Gemini
+- koleksi2.jpeg : Gemini
+- koleksi3.jpeg : Gemini
