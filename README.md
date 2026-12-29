@@ -13,7 +13,7 @@ A.R.I.A. (Asisten Rak & Informasi Akademik) adalah website katalog dan pemandu l
 ## Halaman Admin
 - Ringkasan: `admin/index.html`
 - Data Buku: `admin/data.html`
-- Laporan: `admin/laporan.html`
+- Laporan: `admin/laporan.html` : Menampilkan ringkasan statistik koleksi buku, tabel laporan dengan filter status (Tersedia/Dipinjam), serta tombol cetak laporan.
 
 ## Teknologi
 - HTML5
