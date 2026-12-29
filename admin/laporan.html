@@ -4,12 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Perpustakaan - Admin A.R.I.A.</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css"> <!-- Praktikum : CSS -->
     <style>         /* Pertemuan 5: CSS Dasar dan Selektor */
-        html, body {
-            height: 100%;
-            margin: 0;
-            padding: 0;
-        }
         body {
             font-family: Arial, sans-serif;
             background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../assets/img/background.jpg");
@@ -17,268 +13,191 @@
             background-position: center;
             background-attachment: fixed;
             background-repeat: no-repeat;
-            color: #333333;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
         }
-        header {
-            background-color: #ffffff;
-            border-bottom: 1px solid #dddddd;
-            padding: 10px 30px;
+        .container-aria {
+            max-width: 1000px;
         }
         .logo {
             height: 110px;
             margin-top: -30px;
             margin-bottom: -30px;
             margin-right: 15px;
-            vertical-align: middle;
         }
-        nav a {
-            text-decoration: none;
+        .bg-aria {
+            background-color: #1e3a8a;
+        }
+        .text-aria {
             color: #1e3a8a;
-            margin-right: 20px;
-            font-weight: bold;
-            vertical-align: middle;
         }
-        nav a:hover,
-        nav a.active {
+        .nav-link-aria {
+            color: #1e3a8a;
+            font-weight: bold;
+        }
+        .nav-link-aria:hover,
+        .nav-link-aria.active {
             color: #2563eb;
             text-decoration: underline;
         }
-        main {
-            max-width: 1000px;
-            width: 100%;
-            margin: 30px auto;
-            padding: 0 20px;
-            box-sizing: border-box;
-            flex: 1;
-        }
-        .banner {
-            background-color: #1e3a8a;
-            color: #ffffff;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-        .banner h1 {
-            margin: 0 0 8px 0;
-        }
-        .banner p {
-            margin: 0;
-        }
-        .ringkasan {
-            text-align: left;
-            margin-bottom: 20px;
-        }
-        .kotak-stat {
-            display: inline-block;
-            vertical-align: top;
-            width: 215px;
-            background-color: #ffffff;
-            border: 1px solid #dddddd;
-            border-radius: 10px;
-            padding: 18px;
-            margin-right: 12px;
-            margin-bottom: 10px;
-            box-sizing: border-box;
-        }
-        .kotak-stat p {
-            margin: 0 0 6px 0;
-            font-size: 13px;
-            color: #666666;
-        }
-        .kotak-stat h2 {
-            margin: 0;
-            font-size: 28px;
-            color: #1e3a8a;
-        }
-        .kotak-stat.hijau h2 { color: #166534; }
-        .kotak-stat.merah h2 { color: #b91c1c; }
-        .card {
-            background-color: #ffffff;
-            border: 1px solid #dddddd;
-            border-radius: 10px;
-            padding: 24px;
-            margin-bottom: 24px;
-        }
-        .aksi {
-            margin-bottom: 16px;
-        }
-        .aksi select {
-            padding: 8px 10px;
-            border: 1px solid #cccccc;
-            border-radius: 5px;
-            margin-right: 10px;
-            font-size: 14px;
-        }
-        .btn-cetak {
-            padding: 8px 16px;
-            background-color: #1e3a8a;
-            color: #ffffff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
-        }
-        .btn-cetak:hover {
-            background-color: #2563eb;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
-        }
-        th, td {
-            border: 1px solid #dddddd;
-            padding: 10px 12px;
-            text-align: left;
-        }
-        th {
+        .table thead.bg-aria th {
             background-color: #1e3a8a;
             color: #ffffff;
         }
-        .tersedia {
-            background-color: #dcfce7;
-            color: #166534;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .dipinjam {
-            background-color: #dc2626;
-            color: #ffffff;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        footer {
-            background-color: #ffffff;
-            border-top: 1px solid #dddddd;
-            text-align: center;
-            padding: 16px;
-            color: #666666;
-            font-size: 14px;
-            margin-top: auto;
-        }
-        footer p {
-            margin: 0;
+        @media print {
+            header,
+            footer,
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+            }
+            .card {
+                border: none !important;
+                box-shadow: none !important;
+            }
         }
     </style>
 </head>
-<body>      <!-- Pertemuan 7: Navigasi -->
-    <header>
-        <nav>
-            <a href="../index.html">
-                <img src="../assets/img/Logo.png" alt="Logo A.R.I.A." class="logo">
-            </a>
-            <a href="index.html">Ringkasan</a>
-            <a href="data.html">Data Buku</a>
-            <a href="laporan.html" class="active">Laporan</a>
-            <a href="../index.html">Ke Website</a>
+<body class="d-flex flex-column min-vh-100">
+    <header class="bg-white border-bottom py-2 px-4">
+        <nav class="navbar navbar-expand-lg navbar-light p-0"> <!-- Pertemuan 7: Navigasi -->
+            <div class="container-fluid px-0">
+                <a class="navbar-brand p-0" href="../index.html">
+                    <img src="../assets/img/Logo.png" alt="Logo A.R.I.A." class="logo">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin" aria-controls="menuAdmin" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuAdmin">
+                    <div class="navbar-nav gap-lg-3">
+                        <a class="nav-link nav-link-aria" href="index.html">Ringkasan</a>
+                        <a class="nav-link nav-link-aria" href="data.html">Data Buku</a>
+                        <a class="nav-link nav-link-aria active" href="laporan.html">Laporan</a>
+                        <a class="nav-link nav-link-aria" href="../index.html">Ke Website</a>
+                    </div>
+                </div>
+            </div>
         </nav>
     </header>
 
-    <main>
-        <div class="banner">
-            <h1>Laporan Perpustakaan</h1>
-            <p>Rekap data koleksi buku dan status peminjaman Perpustakaan Program Studi.</p>
-        </div>
+    <main class="container container-aria my-4 flex-grow-1">
+        <section class="bg-aria text-white p-4 rounded-3 mb-4">
+            <h1 class="h3 fw-bold mb-2">Laporan Perpustakaan</h1>
+            <p class="mb-0">Rekap data koleksi buku dan status peminjaman Perpustakaan Program Studi.</p>
+        </section>
 
-        <div class="ringkasan">
-            <div class="kotak-stat">
-                <p>Total Koleksi Buku</p>
-                <h2>6</h2>
+        <section class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="card border h-100 shadow-sm">
+                    <div class="card-body">
+                        <p class="text-muted small mb-1">Total Koleksi Buku</p>
+                        <h2 class="fw-bold text-aria mb-0">6</h2>
+                    </div>
+                </div>
             </div>
-            <div class="kotak-stat hijau">
-                <p>Buku Tersedia</p>
-                <h2>4</h2>
+            <div class="col-6 col-md-3">
+                <div class="card border h-100 shadow-sm">
+                    <div class="card-body">
+                        <p class="text-muted small mb-1">Buku Tersedia</p>
+                        <h2 class="fw-bold text-success mb-0">4</h2>
+                    </div>
+                </div>
             </div>
-            <div class="kotak-stat merah">
-                <p>Sedang Dipinjam</p>
-                <h2>2</h2>
+            <div class="col-6 col-md-3">
+                <div class="card border h-100 shadow-sm">
+                    <div class="card-body">
+                        <p class="text-muted small mb-1">Sedang Dipinjam</p>
+                        <h2 class="fw-bold text-danger mb-0">2</h2>
+                    </div>
+                </div>
             </div>
-            <div class="kotak-stat">
-                <p>Total Kategori</p>
-                <h2>4</h2>
+            <div class="col-6 col-md-3">
+                <div class="card border h-100 shadow-sm">
+                    <div class="card-body">
+                        <p class="text-muted small mb-1">Total Kategori</p>
+                        <h2 class="fw-bold text-aria mb-0">4</h2>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <section class="card">
-            <div class="aksi">
-                <select id="filterStatus" onchange="saringLaporan()">
-                    <option value="">Semua Status</option>
-                    <option value="Tersedia">Tersedia</option>
-                    <option value="Dipinjam">Dipinjam</option>
-                </select>
-                <button type="button" class="btn-cetak" onclick="window.print()">Cetak Laporan</button>
-            </div>
+        <section class="card border shadow-sm">
+            <div class="card-body p-4">
+                <div class="d-flex flex-wrap gap-2 mb-3 no-print">
+                    <select id="filterStatus" class="form-select w-auto" onchange="saringLaporan()">
+                        <option value="">Semua Status</option>
+                        <option value="Tersedia">Tersedia</option>
+                        <option value="Dipinjam">Dipinjam</option>
+                    </select>
+                    <button type="button" class="btn text-white fw-bold bg-aria" onclick="window.print()">Cetak Laporan</button>
+                </div>
 
-            <table id="tabelLaporan">
-                <thead>
-                    <tr>
-                        <th>Kode</th>
-                        <th>Judul Buku</th>
-                        <th>Kategori</th>
-                        <th>Lokasi Rak</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>BK-001</td>
-                        <td>Pemrograman Dasar dengan C++</td>
-                        <td>Pemrograman</td>
-                        <td>Rak A-01</td>
-                        <td><span class="tersedia">Tersedia</span></td>
-                    </tr>
-                    <tr>
-                        <td>BK-002</td>
-                        <td>Jaringan Komputer dan Packet Tracer</td>
-                        <td>Jaringan Komputer</td>
-                        <td>Rak B-02</td>
-                        <td><span class="dipinjam">Dipinjam</span></td>
-                    </tr>
-                    <tr>
-                        <td>BK-003</td>
-                        <td>Sistem Basis Data Relasional</td>
-                        <td>Basis Data</td>
-                        <td>Rak A-03</td>
-                        <td><span class="tersedia">Tersedia</span></td>
-                    </tr>
-                    <tr>
-                        <td>BK-004</td>
-                        <td>Kalkulus dan Matematika Diskrit</td>
-                        <td>Matematika</td>
-                        <td>Rak C-01</td>
-                        <td><span class="tersedia">Tersedia</span></td>
-                    </tr>
-                    <tr>
-                        <td>BK-005</td>
-                        <td>Pengembangan Web Dasar</td>
-                        <td>Pemrograman</td>
-                        <td>Rak A-02</td>
-                        <td><span class="tersedia">Tersedia</span></td>
-                    </tr>
-                    <tr>
-                        <td>BK-006</td>
-                        <td>Keamanan Jaringan Dasar</td>
-                        <td>Jaringan Komputer</td>
-                        <td>Rak B-04</td>
-                        <td><span class="dipinjam">Dipinjam</span></td>
-                    </tr>
-                </tbody>
-            </table>
+                <div class="table-responsive">
+                    <table id="tabelLaporan" class="table table-bordered table-hover align-middle mb-0">
+                        <thead class="bg-aria">
+                            <tr>
+                                <th>Kode</th>
+                                <th>Judul Buku</th>
+                                <th>Kategori</th>
+                                <th>Lokasi Rak</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>BK-001</td>
+                                <td>Pemrograman Dasar dengan C++</td>
+                                <td>Pemrograman</td>
+                                <td>Rak A-01</td>
+                                <td><span class="badge rounded-pill bg-success-subtle text-success">Tersedia</span></td>
+                            </tr>
+                            <tr>
+                                <td>BK-002</td>
+                                <td>Jaringan Komputer dan Packet Tracer</td>
+                                <td>Jaringan Komputer</td>
+                                <td>Rak B-02</td>
+                                <td><span class="badge rounded-pill bg-danger">Dipinjam</span></td>
+                            </tr>
+                            <tr>
+                                <td>BK-003</td>
+                                <td>Sistem Basis Data Relasional</td>
+                                <td>Basis Data</td>
+                                <td>Rak A-03</td>
+                                <td><span class="badge rounded-pill bg-success-subtle text-success">Tersedia</span></td>
+                            </tr>
+                            <tr>
+                                <td>BK-004</td>
+                                <td>Kalkulus dan Matematika Diskrit</td>
+                                <td>Matematika</td>
+                                <td>Rak C-01</td>
+                                <td><span class="badge rounded-pill bg-success-subtle text-success">Tersedia</span></td>
+                            </tr>
+                            <tr>
+                                <td>BK-005</td>
+                                <td>Pengembangan Web Dasar</td>
+                                <td>Pemrograman</td>
+                                <td>Rak A-02</td>
+                                <td><span class="badge rounded-pill bg-success-subtle text-success">Tersedia</span></td>
+                            </tr>
+                            <tr>
+                                <td>BK-006</td>
+                                <td>Keamanan Jaringan Dasar</td>
+                                <td>Jaringan Komputer</td>
+                                <td>Rak B-04</td>
+                                <td><span class="badge rounded-pill bg-danger">Dipinjam</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2026 Perpustakaan Program Studi - Dashboard Admin</p>
+    <footer class="bg-white border-top text-center py-3 text-muted small mt-auto">
+        <p class="mb-0">&copy; 2026 Perpustakaan Program Studi - Dashboard Admin</p>
     </footer>
 
+    <script src="js/bootstrap.bundle.min.js"></script>
     <script>
         function saringLaporan() {
             var statusPilih = document.getElementById("filterStatus").value.toLowerCase();
