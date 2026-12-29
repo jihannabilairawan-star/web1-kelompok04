@@ -33,4 +33,3 @@ Buka `index.html` melalui browser atau gunakan ekstensi Live Server di VS Code.
 - Logo.png : Gemini
 - Background.jpg : Pinterest
 - Background (2): Pinterest
->>>>>>> ff8e4e44d95873516fa1a868407dd107dd85d86d
