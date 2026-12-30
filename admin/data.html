@@ -174,7 +174,63 @@
         <p class="mb-0">&copy; 2026 Teknologi Informasi - Dashboard Admin</p>
     </footer>
 
-    <script src="js/data.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const searchInput = document.getElementById("search-book");
+            const categoryFilter = document.getElementById("filter-category");
+            const statusFilter = document.getElementById("filter-status");
+            const tableBody = document.getElementById("book-list");
+            const rows = tableBody.querySelectorAll("tr");
+            const resultCount = document.getElementById("result-count");
+            const emptyMessage = document.getElementById("empty-message");
+
+            function filterBooks() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+                const selectedCategory = categoryFilter.value;
+                const selectedStatus = statusFilter.value;
+
+                let visibleCount = 0;
+
+                rows.forEach((row) => {
+                    const code = row.cells[0].textContent.toLowerCase();
+                    const title = row.cells[1].textContent.toLowerCase();
+                    const author = row.cells[2].textContent.toLowerCase();
+                    const category = row.cells[3].textContent.trim();
+                    const status = row.cells[5].textContent.trim();
+
+                    const matchSearch =
+                        code.includes(searchTerm) ||
+                        title.includes(searchTerm) ||
+                        author.includes(searchTerm);
+
+                    const matchCategory =
+                        selectedCategory === "" || category === selectedCategory;
+
+                    const matchStatus =
+                        selectedStatus === "" || status === selectedStatus;
+
+                    if (matchSearch && matchCategory && matchStatus) {
+                        row.style.display = "";
+                        visibleCount++;
+                    } else {
+                        row.style.display = "none";
+                    }
+                });
+
+                resultCount.textContent = `Menampilkan ${visibleCount} buku`;
+
+                if (visibleCount === 0) {
+                    emptyMessage.classList.remove("d-none");
+                } else {
+                    emptyMessage.classList.add("d-none");
+                }
+            }
+
+            searchInput.addEventListener("input", filterBooks);
+            categoryFilter.addEventListener("change", filterBooks);
+            statusFilter.addEventListener("change", filterBooks);
+        });
+    </script>
     <script src="js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
