@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tentang Kami - A.R.I.A.</title>
-    <link rel="stylesheet" href="admin/css/bootstrap.min.css"> <!-- Praktikum : CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css"> <!-- Praktikum : CSS -->
     <style>         /* Pertemuan 5: CSS Dasar dan Selektor dan praktikum: CSS */
         * {
             box-sizing: border-box;
@@ -19,48 +19,23 @@
             margin: 0;
             padding: 0;
         }
-        header {
-            background-color: #ffffff;
-            border-bottom: 1px solid #e5e7eb;
-            padding: 16px 30px;
-        }
-        nav {
+        .container-aria {
             max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
         .logo {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-        .logo img {
             height: 110px;
             margin-top: -30px;
             margin-bottom: -30px;
-            margin-right: 12px;
+            margin-right: 15px;
         }
-        .menu {
-            display: flex;
-            gap: 24px;
-        }
-        .menu a {
-            text-decoration: none;
-            color: #374151;
-            font-size: 14px;
-            font-weight: 500;
-            padding-bottom: 4px;
-        }
-        .menu a:hover,
-        .menu a[aria-current="page"] {
-            color: #1f4868;
+        .nav-link-aria {
+            color: #1e3a8a;
             font-weight: bold;
-            border-bottom: 2px solid #1f4868;
         }
-        .container-aria {
-            max-width: 1000px;
+        .nav-link-aria:hover,
+        .nav-link-aria.active {
+            color: #2563eb;
+            text-decoration: underline;
         }
         .bg-aria {
             background-color: #1f4868;
@@ -85,16 +60,23 @@
     </style>
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <header>
-        <nav aria-label="Navigasi utama">
-            <a href="index.html" class="logo">
-                <img src="assets/img/Logo.png" alt="Logo A.R.I.A.">
-            </a>
-            <div class="menu" id="menuUtama">
-                <a href="index.html">Beranda</a>
-                <a href="tentang.html" aria-current="page">Tentang</a>
-                <a href="katalog.html">Katalog</a>
-                <a href="kontak.html">Kontak</a>
+    <header class="bg-white border-bottom py-2 px-4">
+        <nav class="navbar navbar-expand-lg navbar-light p-0" aria-label="Navigasi utama">
+            <div class="container container-aria px-0">
+                <a class="navbar-brand p-0" href="index.html">
+                    <img src="assets/img/Logo.png" alt="Logo A.R.I.A." class="logo">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuUtama">
+                    <div class="navbar-nav ms-auto gap-lg-3">
+                        <a class="nav-link nav-link-aria" href="index.html">Beranda</a>
+                        <a class="nav-link nav-link-aria active" aria-current="page" href="tentang.html">Tentang</a>
+                        <a class="nav-link nav-link-aria" href="katalog.html">Katalog</a>
+                        <a class="nav-link nav-link-aria" href="kontak.html">Kontak</a>
+                    </div>
+                </div>
             </div>
         </nav>
     </header>
@@ -130,7 +112,7 @@
         <p class="mb-0">&copy; 2026 - Teknologi Informasi </p>
     </footer>
 
-    <script src="admin/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
     <script>
         function tampilJam() {
             var info = document.getElementById("infoJam");
