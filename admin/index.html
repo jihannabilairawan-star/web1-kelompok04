@@ -1,3 +1,4 @@
+<!-- Pertemuan 2: HTML5 dan Semantic HTML -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,9 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Dashboard admin perpustakaan A.R.I.A.: ringkasan.">
     <title>Ringkasan | Admin A.R.I.A.</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
-        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <!-- Pertemuan 10: Bootstrap 5.3 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
     <style>
+        /* Pertemuan 4: CSS3 - Warna, Tipografi, dan Selector */
         body {
             font-family: Arial, sans-serif;
             background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../assets/img/background.jpg");
@@ -17,6 +19,7 @@
             background-attachment: fixed;
             background-repeat: no-repeat;
         }
+        /* Pertemuan 4: CSS Selector dan Styling */
         .container-aria { max-width: 1000px; }
         .logo {
             height: 110px;
@@ -39,13 +42,17 @@
         .stat-card.dipinjam { border-left-color: #dc3545; }
     </style>
 </head>
+<!-- Pertemuan 5: Flexbox dan Layout -->
 <body class="d-flex flex-column min-vh-100">
+    <!-- Pertemuan 2: Semantic HTML - Header dan Navigasi -->
+    <!-- Pertemuan 10: Bootstrap Navbar -->
     <header class="bg-white border-bottom py-2 px-4">
         <nav class="navbar navbar-expand-lg navbar-light p-0" aria-label="Navigasi dashboard">
             <div class="container-fluid px-0">
                 <a class="navbar-brand p-0" href="../index.html">
                     <img src="../assets/img/logo.png" alt="Logo A.R.I.A." class="logo" height="110">
                 </a>
+                <!-- Pertemuan 10: Navbar Toggler dan Collapse -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin"
                     aria-controls="menuAdmin" aria-expanded="false" aria-label="Buka navigasi">
                     <span class="navbar-toggler-icon"></span>
@@ -56,6 +63,7 @@
                         <li class="nav-item"><a class="nav-link nav-link-aria" href="data.html">Data Buku</a></li>
                         <li class="nav-item"><a class="nav-link nav-link-aria" href="laporan.html">Laporan</a></li>
                     </ul>
+                    <!-- Pertemuan 10: Bootstrap Badge dan Dropdown -->
                     <ul class="navbar-nav gap-lg-3">
                         <li class="nav-item">
                             <a class="nav-link nav-link-aria" href="#dipinjam">
@@ -74,14 +82,15 @@
             </div>
         </nav>
     </header>
-
+    <!-- Pertemuan 10: Bootstrap Container, Grid, dan Typography -->
     <main class="container container-aria my-4 flex-grow-1">
+
         <section class="bg-aria text-white p-4 rounded-3 mb-4 shadow">
             <h1 class="h3 fw-bold mb-2">Ringkasan Perpustakaan</h1>
             <p class="mb-0">Gambaran singkat koleksi buku dan status peminjaman Perpustakaan Program Studi.</p>
         </section>
-
-        <!-- Kartu statistik -->
+        <!-- Pertemuan 11–12: Bootstrap Card dan Layout Dashboard -->
+        <!-- Pertemuan 10: Bootstrap Grid dan Badge -->
         <section class="row g-3 mb-4" aria-label="Statistik koleksi">
             <div class="col-6 col-md-3">
                 <div class="card stat-card h-100 shadow-sm">
@@ -92,6 +101,7 @@
                     </div>
                 </div>
             </div>
+
             <div class="col-6 col-md-3">
                 <div class="card stat-card tersedia h-100 shadow-sm">
                     <div class="card-body">
@@ -120,9 +130,9 @@
                 </div>
             </div>
         </section>
-
+        <!-- Pertemuan 11–12: Bootstrap Card dan List Group -->
+        <!-- Pertemuan 10: Bootstrap Grid -->
         <div class="row g-3">
-            <!-- Buku yang sedang dipinjam -->
             <section class="col-lg-7" id="dipinjam">
                 <div class="card h-100 shadow-sm">
                     <div class="card-header bg-white py-3">
@@ -149,13 +159,13 @@
                     </div>
                 </div>
             </section>
-
-            <!-- Jumlah buku per kategori -->
+            <!-- Pertemuan 11–12: Card dan List Group -->
             <section class="col-lg-5">
                 <div class="card h-100 shadow-sm">
                     <div class="card-header bg-white py-3">
                         <h2 class="h5 fw-bold text-aria mb-0">Buku per Kategori</h2>
                     </div>
+
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item d-flex justify-content-between">
                             <span>Pemrograman</span>
@@ -181,12 +191,11 @@
             </section>
         </div>
     </main>
-
+    <!-- Pertemuan 2: Semantic HTML - Footer -->
     <footer class="bg-white border-top text-center py-3 text-muted small mt-auto">
         <p class="mb-0">&copy; 2026 Perpustakaan Program Studi - Dashboard Admin</p>
     </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <!-- Pertemuan 10–12: Bootstrap JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
