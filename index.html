@@ -1,13 +1,14 @@
-<!DOCTYPE html>
-<!-- Pertemuan 2: HTML5 dan Semantic HTML -->
+<!DOCTYPE html>  <!-- Pertemuan 2: HTML5 dan Semantic HTML -->
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A.R.I.A. membantu menemukan koleksi buku dan lokasi rak perpustakaan program studi.">
+    <meta name="description" content="A.R.I.A. membantu menemukan koleksi buku dan lokasi rak perpustakaan Teknologi Informasi.">
     <title>Beranda | A.R.I.A. Perpustakaan</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-       <style>         /* Pertemuan 5: CSS Dasar dan Selektor, dan Praktikum: CSS */ 
+    <style>             /* Pertemuan 5: CSS Dasar dan Selektor */
+        * {
+            box-sizing: border-box;
+        }
         html, body {
             height: 100%;
             margin: 0;
@@ -15,177 +16,284 @@
         }
         body {
             font-family: Arial, sans-serif;
-            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("assets/img/background (2).jpg");
+            background-image:
+                linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)),
+                url("assets/img/background (2).jpg");
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-            background-repeat: no-repeat;
-            color: #333333;
+            color: #1f2937;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
         }
         header {
             background-color: #ffffff;
-            border-bottom: 1px solid #dddddd;
-            padding: 10px 30px;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px 30px;
+        }
+        nav {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        .logo img {
             height: 110px;
             margin-top: -30px;
             margin-bottom: -30px;
-            margin-right: 15px;
-            vertical-align: middle;
+            margin-right: 12px;
         }
-        nav a {
+        .menu {
+            display: flex;
+            gap: 24px;
+        }
+        .menu a {
             text-decoration: none;
-            color: #1e3a8a;
-            margin-right: 20px;
-            font-weight: bold;
-            vertical-align: middle;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 500;
+            padding-bottom: 4px;
         }
-        nav a:hover {
-            color: #2563eb;
-            text-decoration: underline;
+        .menu a:hover,
+        .menu a[aria-current="page"] {
+            color: #1f4868;
+            font-weight: bold;
+            border-bottom: 2px solid #1f4868;
         }
         main {
             max-width: 1000px;
             width: 100%;
             margin: 30px auto;
             padding: 0 20px;
-            box-sizing: border-box;
             flex: 1;
         }
-        .banner {
-            background-color: #1e3a8a;
+        .hero {
+            background-image:
+                linear-gradient(rgba(31, 72, 104, 0.80), rgba(15, 23, 42, 0.80)),
+                url("assets/img/background (2).jpg");
+            background-size: cover;
+            background-position: center;
             color: #ffffff;
-            padding: 25px;
+            text-align: center;
+            padding: 55px 25px;
             border-radius: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 50px;
         }
-        .banner h1 {
-            margin: 0 0 8px 0;
+        .hero .label {
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #cbd5e1;
+            margin: 0 0 12px 0;
+            font-weight: bold;
         }
-        .banner p {
-            margin: 0;
+        .hero h1 {
+            font-size: 34px;
+            line-height: 1.25;
+            margin: 0 0 14px 0;
         }
-        .pencarian {
-            background-color: #ffffff;
-            border: 1px solid #dddddd;
-            border-radius: 8px;
-            padding: 15px 20px;
-            margin-bottom: 25px;
+        .hero .subjudul {
+            font-size: 15px;
+            font-weight: bold;
+            color: #e2e8f0;
+            margin: 0 0 14px 0;
         }
-        .pencarian input,
-        .pencarian select {
-            padding: 8px 10px;
-            border: 1px solid #cccccc;
-            border-radius: 5px;
-            margin-right: 10px;
-            margin-bottom: 5px;
+        .hero .deskripsi {
+            max-width: 560px;
+            margin: 0 auto 28px auto;
             font-size: 14px;
+            line-height: 1.6;
+            color: #e2e8f0;
         }
-        .btn-reset {
-            padding: 8px 16px;
-            background-color: #1e3a8a;
-            color: #ffffff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        .btn-reset:hover {
-            background-color: #2563eb;
-        }
-        .daftar-kartu {
+        .form-pencarian {
+            max-width: 480px;
+            margin: 0 auto 24px auto;
             text-align: left;
         }
-        .kartu-buku {
+        .form-pencarian label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .input-pencarian {
+            display: flex;
+            gap: 8px;
+        }
+        .input-pencarian input {
+            flex: 1;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .input-pencarian button {
+            padding: 10px 18px;
+            background-color: #f8fafc;
+            color: #1f4868;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .input-pencarian button:hover {
+            background-color: #e2e8f0;
+        }
+        .pesan-galat {
+            margin: 6px 0 0 0;
+            font-size: 12px;
+            color: #fecaca;
+        }
+        .tombol {
             display: inline-block;
-            vertical-align: top;
-            width: 280px;
             background-color: #ffffff;
-            border: 1px solid #dddddd;
-            border-radius: 10px;
-            margin-right: 18px;
-            margin-bottom: 20px;
-            overflow: hidden;
-        }
-        .sampul {
-            padding: 15px;
-            color: #ffffff;
+            color: #1f4868;
+            text-decoration: none;
             font-weight: bold;
-            font-size: 13px;
+            font-size: 14px;
+            padding: 10px 22px;
+            border-radius: 5px;
         }
-        .biru { background-color: #1e3a8a; }
-        .hijau { background-color: #115e59; }
-        .hijau-tua { background-color: #14532d; }
-        .merah { background-color: #b91c1c; }
-        .isi-kartu {
-            padding: 15px;
+        .tombol:hover {
+            background-color: #e2e8f0;
         }
-        .kategori {
-            font-size: 12px;
-            color: #1e3a8a;
-            font-weight: bold;
-            margin: 0 0 5px 0;
+        .bagian {
+            margin-bottom: 50px;
         }
-        .judul {
-            font-size: 16px;
-            color: #111827;
-            margin: 0 0 5px 0;
-        }
-        .penulis {
-            font-size: 13px;
-            color: #666666;
-            margin: 0 0 12px 0;
-        }
-        .rak {
-            font-size: 13px;
-            color: #333333;
-            margin: 0 0 12px 0;
-        }
-        .tersedia {
-            background-color: #dcfce7;
-            color: #166534;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .dipinjam {
-            background-color: #dc2626;
-            color: #ffffff;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        #pesanKosong {
-            display: none;
+        .judul-section {
             text-align: center;
-            color: #666666;
-            padding: 30px;
+            margin-bottom: 26px;
+        }
+        .judul-section .label {
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #cbd5e1;
+            font-weight: bold;
+            margin: 0 0 8px 0;
+        }
+        .judul-section h2 {
+            font-size: 24px;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+        }
+        .judul-section p {
+            font-size: 14px;
+            color: #e2e8f0;
+            margin: 0;
+        }
+        .daftar-kartu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .kartu {
             background-color: #ffffff;
-            border: 1px dashed #cccccc;
+            border: 1px solid #e5e7eb;
             border-radius: 8px;
+            padding: 22px;
+            width: calc(33.333% - 14px);
+            min-width: 240px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+        .kartu h3 {
+            font-size: 16px;
+            color: #1f4868;
+            margin: 0 0 8px 0;
+        }
+        .kartu p {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.5;
+            margin: 0;
+        }
+        .kartu figure {
+            margin: 0 0 12px 0;
+            text-align: center;
+        }
+        .kartu figure img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .kartu figcaption {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 14px;
+        }
+        caption {
+            caption-side: top;
+            font-size: 13px;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+        }
+        th, td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+        thead th {
+            background-color: #1f4868;
+            color: #ffffff;
+        }
+        tbody tr:last-child th,
+        tbody tr:last-child td {
+            border-bottom: none;
         }
         footer {
             background-color: #ffffff;
-            border-top: 1px solid #dddddd;
+            border-top: 1px solid #e5e7eb;
             text-align: center;
-            padding: 15px;
-            margin-top: auto;
-            color: #666666;
+            padding: 18px;
+            color: #6b7280;
             font-size: 14px;
+            margin-top: auto;
+        }
+        footer p {
+            margin: 4px 0;
+        }
+        footer a {
+            color: #1f4868;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        footer a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
     <header>
+<<<<<<< HEAD
         <!-- Pertemuan 7: Navigasi -->
+=======
+>>>>>>> 3ef1f1bce3a5176a34d6a4b3c1e5d44896690454
         <nav aria-label="Navigasi utama">
-            <a href="index.html" class="logo">A.R.I.A.</a>
+            <a href="index.html" class="logo">
+                <img src="assets/img/Logo.png" alt="Logo A.R.I.A.">
+            </a>
 
             <button type="button" class="tombol-menu" aria-expanded="false" aria-controls="menu-utama" hidden>
                 Menu
@@ -201,9 +309,13 @@
     </header>
 
     <main>
+<<<<<<< HEAD
         <!-- Bagian Hero dan Form Pencarian -->
+=======
+        <!-- Hero dan pencarian -->
+>>>>>>> 3ef1f1bce3a5176a34d6a4b3c1e5d44896690454
         <section class="hero">
-            <p class="label">PERPUSTAKAAN PROGRAM STUDI</p>
+            <p class="label">PERPUSTAKAAN TEKNOLOGI INFORMASI</p>
             <h1>Temukan Buku,<br>Mulai Petualangan Ilmu.</h1>
             <p class="subjudul">Asisten Rak &amp; Informasi Akademik</p>
             <p class="deskripsi">
@@ -250,7 +362,11 @@
             </div>
         </section>
 
+<<<<<<< HEAD
         <!-- Koleksi unggulan -->
+=======
+        <!-- Koleksi Unggulan -->
+>>>>>>> 3ef1f1bce3a5176a34d6a4b3c1e5d44896690454
         <section class="bagian">
             <div class="judul-section">
                 <p class="label">KOLEKSI</p>
@@ -260,32 +376,36 @@
             <div class="daftar-kartu">
                 <article class="kartu">
                     <figure>
-                        <img src="assets/img/buku-web.webp" width="400" height="560"
-                            alt="Sampul biru buku Dasar Pemrograman Web">
+                        <img src="assets/img/koleksi.jpeg" width="400" height="560"
+                            alt="Sampul buku Pemrograman Dasar dengan C++">
                         <figcaption>Rak A-01</figcaption>
                     </figure>
-                    <h3>Dasar Pemrograman Web</h3>
+                    <h3>Pemrograman Dasar dengan C++</h3>
                 </article>
                 <article class="kartu">
                     <figure>
-                        <img src="assets/img/buku-data.webp" width="400" height="560"
-                            alt="Sampul hijau buku Pengantar Basis Data">
-                        <figcaption>Rak B-03</figcaption>
+                        <img src="assets/img/koleksi2.jpeg" width="400" height="560"
+                            alt="Sampul buku Jaringan Komputer dan Packet Tracer">
+                        <figcaption>Rak B-02</figcaption>
                     </figure>
-                    <h3>Pengantar Basis Data</h3>
+                    <h3>Jaringan Komputer dan Packet Tracer</h3>
                 </article>
                 <article class="kartu">
                     <figure>
-                        <img src="assets/img/buku-ui.webp" width="400" height="560"
-                            alt="Sampul merah bata buku Merancang Antarmuka">
-                        <figcaption>Rak C-02</figcaption>
+                        <img src="assets/img/koleksi3.jpeg" width="400" height="560"
+                            alt="Sampul buku Sistem Basis Data Relasional">
+                        <figcaption>Rak A-03</figcaption>
                     </figure>
-                    <h3>Merancang Antarmuka</h3>
+                    <h3>Sistem Basis Data Relasional</h3>
                 </article>
             </div>
         </section>
 
+<<<<<<< HEAD
         <!-- Jam buka -->
+=======
+        <!-- Jam buka perpustakaan -->
+>>>>>>> 3ef1f1bce3a5176a34d6a4b3c1e5d44896690454
         <section class="bagian">
             <div class="judul-section">
                 <p class="label">KUNJUNGAN</p>
@@ -310,8 +430,11 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 A.R.I.A. - Perpustakaan Program Studi</p>
-        <p><a href="admin/index.html">Admin</a></p>
+<<<<<<< HEAD
+        <p>&copy; 2026 A.R.I.A.  Teknologi Informasi</p>
+=======
+        <p>&copy; 2026 A.R.I.A. - Perpustakaan Teknologi Informasi</p>
+>>>>>>> eb1c30603721b275618b1c33daf7202cd89df565
     </footer>
 
     <script src="assets/js/main.js"></script>
