@@ -1,6 +1,5 @@
 # Website Perpustakaan Prodi
-
-Proyek website statis dan dashboard admin untuk Perpustakaan Program Studi.
+Proyek website statis dan dashboard admin untuk Perpustakaan Teknologi Informasi.
 
 A.R.I.A. (Asisten Rak & Informasi Akademik) adalah website katalog dan pemandu lokasi rak yang dirancang untuk mempermudah pencarian koleksi fisik di perpustakaan kampus maupun ruang baca lintas program studi.
 
