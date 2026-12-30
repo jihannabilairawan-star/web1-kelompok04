@@ -23,6 +23,12 @@ A.R.I.A. (Asisten Rak & Informasi Akademik) adalah website katalog dan pemandu l
 
 ## Menjalankan
 Buka `index.html` melalui browser atau gunakan ekstensi Live Server di VS Code.
+Buka `admin/index.html` melalui browser atau gunakan ekstensi Live Server di VS Code.
+Buka `admin/data.html` melalui browser atau gunakan ekstensi Live Server di VS Code.
+Buka `admin/laporan.html` melalui browser atau gunakan ekstensi Live Server di VS Code.
+Buka `katalog.html` melalui browser atau gunakan ekstensi Live Server di VS Code.
+Buka `kontak.html` melalui browser atau gunakan ekstensi Live Server di VS Code.
+Buka `tentang.html` melalui browser atau gunakan ekstensi Live Server di VS Code.
 
 ## Anggota Kelompok
 1. Jihan Nabila Irawan (2510010112)
