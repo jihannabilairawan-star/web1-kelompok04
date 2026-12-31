@@ -30,6 +30,14 @@
         .text-aria {
             color: #1e3a8a;
         }
+        .btn-aria {
+            background-color: #1e3a8a;
+            color: #ffffff;
+        }
+        .btn-aria:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
         .nav-link-aria {
             color: #1e3a8a;
             font-weight: bold;
@@ -99,7 +107,15 @@
                         </select>
                     </div>
                 </div>
-                <p id="result-count" class="text-muted small mb-3" aria-live="polite">Menampilkan 6 buku</p>
+
+                <!-- Baris Jumlah Buku & Tombol Tambah Buku -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <p id="result-count" class="text-muted small mb-0" aria-live="polite">Menampilkan 6 buku</p>
+                    <button type="button" class="btn btn-aria btn-sm fw-bold" data-bs-toggle="modal" data-bs-target="#addModal">
+                        + Tambah Buku
+                    </button>
+                </div>
+
                 <div class="table-responsive">
                     <table class="table table-bordered table-hover align-middle mb-0">
                         <caption>Data koleksi buku Perpustakaan Program Studi</caption>
@@ -111,126 +127,238 @@
                                 <th scope="col">Kategori</th>
                                 <th scope="col">Lokasi Rak</th>
                                 <th scope="col">Status</th>
+                                <th scope="col" class="text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="book-list">
-                            <tr>
-                                <td>BK-001</td>
-                                <td>Pemrograman Dasar dengan C++</td>
-                                <td>Budi Raharjo</td>
-                                <td>Pemrograman</td>
-                                <td>Rak A-01</td>
-                                <td><span class="badge rounded-pill bg-success-subtle text-success">Tersedia</span></td>
-                            </tr>
-                            <tr>
-                                <td>BK-002</td>
-                                <td>Jaringan Komputer dan Packet Tracer</td>
-                                <td>Andi Susanto</td>
-                                <td>Jaringan Komputer</td>
-                                <td>Rak B-02</td>
-                                <td><span class="badge rounded-pill bg-danger">Dipinjam</span></td>
-                            </tr>
-                            <tr>
-                                <td>BK-003</td>
-                                <td>Sistem Basis Data Relasional</td>
-                                <td>Siti Aminah</td>
-                                <td>Basis Data</td>
-                                <td>Rak A-03</td>
-                                <td><span class="badge rounded-pill bg-success-subtle text-success">Tersedia</span></td>
-                            </tr>
-                            <tr>
-                                <td>BK-004</td>
-                                <td>Kalkulus dan Matematika Diskrit</td>
-                                <td>Rina Wijaya</td>
-                                <td>Matematika</td>
-                                <td>Rak C-01</td>
-                                <td><span class="badge rounded-pill bg-success-subtle text-success">Tersedia</span></td>
-                            </tr>
-                            <tr>
-                                <td>BK-005</td>
-                                <td>Pengembangan Web Dasar</td>
-                                <td>Dimas Prakoso</td>
-                                <td>Pemrograman</td>
-                                <td>Rak A-02</td>
-                                <td><span class="badge rounded-pill bg-success-subtle text-success">Tersedia</span></td>
-                            </tr>
-                            <tr>
-                                <td>BK-006</td>
-                                <td>Keamanan Jaringan Dasar</td>
-                                <td>Fajar Nugroho</td>
-                                <td>Jaringan Komputer</td>
-                                <td>Rak B-04</td>
-                                <td><span class="badge rounded-pill bg-danger">Dipinjam</span></td>
-                            </tr>
+                            <!-- Data dirender otomatis oleh JavaScript -->
                         </tbody>
                     </table>
                 </div>
+
                 <p id="empty-message" class="text-center text-muted py-4 mb-0 d-none">Buku tidak ditemukan.</p>
             </div>
         </section>
     </main>
 
+    <!-- Modal Tambah Buku -->
+    <div class="modal fade" id="addModal" tabindex="-1" aria-labelledby="addModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="add-book-form">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold text-aria" id="addModalLabel">Tambah Buku Baru</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="input-kode" class="form-label fw-bold">Kode Buku</label>
+                            <input type="text" class="form-control" id="input-kode" placeholder="Contoh: BK-007" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="input-judul" class="form-label fw-bold">Judul Buku</label>
+                            <input type="text" class="form-control" id="input-judul" placeholder="Masukkan judul buku" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="input-penulis" class="form-label fw-bold">Penulis</label>
+                            <input type="text" class="form-control" id="input-penulis" placeholder="Masukkan nama penulis" required>
+                        </div>
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label for="input-kategori" class="form-label fw-bold">Kategori</label>
+                                <select class="form-select" id="input-kategori" required>
+                                    <option value="Pemrograman">Pemrograman</option>
+                                    <option value="Jaringan Komputer">Jaringan Komputer</option>
+                                    <option value="Basis Data">Basis Data</option>
+                                    <option value="Matematika">Matematika</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="input-rak" class="form-label fw-bold">Lokasi Rak</label>
+                                <input type="text" class="form-control" id="input-rak" placeholder="Contoh: Rak A-04" required>
+                            </div>
+                        </div>
+                        <div class="mb-0">
+                            <label for="input-status" class="form-label fw-bold">Status</label>
+                            <select class="form-select" id="input-status" required>
+                                <option value="Tersedia">Tersedia</option>
+                                <option value="Dipinjam">Dipinjam</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-aria">Simpan Buku</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Hapus -->
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-danger" id="deleteModalLabel">Konfirmasi Hapus</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    Apakah Anda yakin ingin menghapus buku <strong id="delete-book-label"></strong>?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-danger" id="confirm-delete-btn">Ya, Hapus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer class="bg-white border-top text-center py-3 text-muted small mt-auto">
         <p class="mb-0">&copy; 2026 Teknologi Informasi - Dashboard Admin</p>
     </footer>
 
+    <script src="js/bootstrap.bundle.min.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
+            // Data awal buku A.R.I.A.
+            let books = [
+                { kode: "BK-001", judul: "Pemrograman Dasar dengan C++", penulis: "Budi Raharjo", kategori: "Pemrograman", rak: "Rak A-01", status: "Tersedia" },
+                { kode: "BK-002", judul: "Jaringan Komputer dan Packet Tracer", penulis: "Andi Susanto", kategori: "Jaringan Komputer", rak: "Rak B-02", status: "Dipinjam" },
+                { kode: "BK-003", judul: "Sistem Basis Data Relasional", penulis: "Siti Aminah", kategori: "Basis Data", rak: "Rak A-03", status: "Tersedia" },
+                { kode: "BK-004", judul: "Kalkulus dan Matematika Diskrit", penulis: "Rina Wijaya", kategori: "Matematika", rak: "Rak C-01", status: "Tersedia" },
+                { kode: "BK-005", judul: "Pengembangan Web Dasar", penulis: "Dimas Prakoso", kategori: "Pemrograman", rak: "Rak A-02", status: "Tersedia" },
+                { kode: "BK-006", judul: "Keamanan Jaringan Dasar", penulis: "Fajar Nugroho", kategori: "Jaringan Komputer", rak: "Rak B-04", status: "Dipinjam" }
+            ];
+
             const searchInput = document.getElementById("search-book");
             const categoryFilter = document.getElementById("filter-category");
             const statusFilter = document.getElementById("filter-status");
             const tableBody = document.getElementById("book-list");
-            const rows = tableBody.querySelectorAll("tr");
             const resultCount = document.getElementById("result-count");
             const emptyMessage = document.getElementById("empty-message");
 
-            function filterBooks() {
+            const addModalEl = document.getElementById("addModal");
+            const addBookForm = document.getElementById("add-book-form");
+
+            const deleteModalEl = document.getElementById("deleteModal");
+            const deleteBookLabel = document.getElementById("delete-book-label");
+            const confirmDeleteBtn = document.getElementById("confirm-delete-btn");
+
+            let selectedKodeToDelete = null;
+
+            function renderAndFilterBooks() {
                 const searchTerm = searchInput.value.toLowerCase().trim();
                 const selectedCategory = categoryFilter.value;
                 const selectedStatus = statusFilter.value;
 
-                let visibleCount = 0;
-
-                rows.forEach((row) => {
-                    const code = row.cells[0].textContent.toLowerCase();
-                    const title = row.cells[1].textContent.toLowerCase();
-                    const author = row.cells[2].textContent.toLowerCase();
-                    const category = row.cells[3].textContent.trim();
-                    const status = row.cells[5].textContent.trim();
-
+                const filteredBooks = books.filter((book) => {
                     const matchSearch =
-                        code.includes(searchTerm) ||
-                        title.includes(searchTerm) ||
-                        author.includes(searchTerm);
+                        book.kode.toLowerCase().includes(searchTerm) ||
+                        book.judul.toLowerCase().includes(searchTerm) ||
+                        book.penulis.toLowerCase().includes(searchTerm);
 
                     const matchCategory =
-                        selectedCategory === "" || category === selectedCategory;
+                        selectedCategory === "" || book.kategori === selectedCategory;
 
                     const matchStatus =
-                        selectedStatus === "" || status === selectedStatus;
+                        selectedStatus === "" || book.status === selectedStatus;
 
-                    if (matchSearch && matchCategory && matchStatus) {
-                        row.style.display = "";
-                        visibleCount++;
-                    } else {
-                        row.style.display = "none";
-                    }
+                    return matchSearch && matchCategory && matchStatus;
                 });
 
-                resultCount.textContent = `Menampilkan ${visibleCount} buku`;
+                tableBody.innerHTML = "";
 
-                if (visibleCount === 0) {
+                filteredBooks.forEach((book) => {
+                    const badgeClass =
+                        book.status === "Tersedia"
+                            ? "badge rounded-pill bg-success-subtle text-success"
+                            : "badge rounded-pill bg-danger";
+
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>${book.kode}</td>
+                        <td>${book.judul}</td>
+                        <td>${book.penulis}</td>
+                        <td>${book.kategori}</td>
+                        <td>${book.rak}</td>
+                        <td><span class="${badgeClass}">${book.status}</span></td>
+                        <td class="text-center">
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-danger"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deleteModal"
+                                data-kode="${book.kode}"
+                                data-judul="${book.judul}"
+                            >
+                                Hapus
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+
+                resultCount.textContent = `Menampilkan ${filteredBooks.length} buku`;
+
+                if (filteredBooks.length === 0) {
                     emptyMessage.classList.remove("d-none");
                 } else {
                     emptyMessage.classList.add("d-none");
                 }
             }
 
-            searchInput.addEventListener("input", filterBooks);
-            categoryFilter.addEventListener("change", filterBooks);
-            statusFilter.addEventListener("change", filterBooks);
+            // Simpan buku baru dari Modal Tambah Buku
+            addBookForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                const newBook = {
+                    kode: document.getElementById("input-kode").value.trim(),
+                    judul: document.getElementById("input-judul").value.trim(),
+                    penulis: document.getElementById("input-penulis").value.trim(),
+                    kategori: document.getElementById("input-kategori").value,
+                    rak: document.getElementById("input-rak").value.trim(),
+                    status: document.getElementById("input-status").value
+                };
+
+                books.push(newBook);
+                addBookForm.reset();
+                renderAndFilterBooks();
+
+                // Menutup modal secara otomatis
+                const modalInstance = bootstrap.Modal.getInstance(addModalEl);
+                if (modalInstance) modalInstance.hide();
+            });
+
+            // Menangkap data buku saat Modal Hapus dibuka (relatedTarget)
+            deleteModalEl.addEventListener("show.bs.modal", function (event) {
+                const button = event.relatedTarget;
+                if (!button) return;
+
+                selectedKodeToDelete = button.getAttribute("data-kode");
+                const judul = button.getAttribute("data-judul");
+                deleteBookLabel.textContent = `${selectedKodeToDelete} — ${judul}`;
+            });
+
+            // Menghapus buku saat tombol "Ya, Hapus" diklik
+            confirmDeleteBtn.addEventListener("click", function () {
+                if (selectedKodeToDelete) {
+                    books = books.filter((book) => book.kode !== selectedKodeToDelete);
+                    selectedKodeToDelete = null;
+                    renderAndFilterBooks();
+
+                    const modalInstance = bootstrap.Modal.getInstance(deleteModalEl);
+                    if (modalInstance) modalInstance.hide();
+                }
+            });
+
+            searchInput.addEventListener("input", renderAndFilterBooks);
+            categoryFilter.addEventListener("change", renderAndFilterBooks);
+            statusFilter.addEventListener("change", renderAndFilterBooks);
+
+            // Render pertama kali saat halaman dimuat
+            renderAndFilterBooks();
         });
     </script>
-    <script src="js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
