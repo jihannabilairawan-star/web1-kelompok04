@@ -11,6 +11,7 @@ const statusFilter = document.getElementById("status-filter");
 const resultCount = document.getElementById("result-count");
 const formAlert = document.getElementById("form-alert");
 const addForm = document.getElementById("add-book-form");
+const addModalEl = document.getElementById("addModal");
 const deleteModalEl = document.getElementById("deleteModal");
 const toastEl = document.getElementById("actionToast");
 
@@ -22,6 +23,16 @@ function showToast(message) {
   const body = document.getElementById("toast-body");
   if (body) body.textContent = message;
   bootstrap.Toast.getOrCreateInstance(toastEl).show();
+}
+
+function showFormAlert(message) {
+  if (!formAlert) return;
+  formAlert.textContent = message;
+  formAlert.classList.remove("d-none");
+}
+
+function hideFormAlert() {
+  formAlert?.classList.add("d-none");
 }
 
 function renderTable() {
@@ -39,7 +50,8 @@ function renderTable() {
   });
 
   if (resultCount) {
-    resultCount.textContent = `Menampilkan ${filtered.length} buku`;
+    const suffix = query || status !== "semua" ? " (terfilter)" : "";
+    resultCount.textContent = `Menampilkan ${filtered.length} buku${suffix}`;
   }
 
   tbody.replaceChildren();
@@ -91,6 +103,10 @@ function renderTable() {
 searchInput?.addEventListener("input", renderTable);
 statusFilter?.addEventListener("change", renderTable);
 
+addModalEl?.addEventListener("show.bs.modal", () => {
+  hideFormAlert();
+});
+
 addForm?.addEventListener("submit", (e) => {
   e.preventDefault();
   const kode = document.getElementById("kode-buku").value.trim().toUpperCase();
@@ -98,20 +114,21 @@ addForm?.addEventListener("submit", (e) => {
   const penulis = document.getElementById("penulis-buku").value.trim();
   const status = document.getElementById("status-buku").value;
 
-  if (books.some((b) => b.kode.toUpperCase() === kode)) {
-    if (formAlert) {
-      formAlert.textContent = `Kode buku ${kode} sudah terdaftar. Gunakan kode lain.`;
-      formAlert.classList.remove("d-none");
-    }
+  if (!kode || !judul || !penulis) {
+    showFormAlert("Kode buku, judul, dan penulis wajib diisi.");
     return;
   }
 
-  formAlert?.classList.add("d-none");
+  if (books.some((b) => b.kode.toUpperCase() === kode)) {
+    showFormAlert(`Kode buku ${kode} sudah terdaftar. Gunakan kode lain.`);
+    return;
+  }
+
+  hideFormAlert();
   books.push({ kode, judul, penulis, status });
   renderTable();
   addForm.reset();
 
-  const addModalEl = document.getElementById("addModal");
   if (addModalEl && window.bootstrap) {
     bootstrap.Modal.getOrCreateInstance(addModalEl).hide();
   }
