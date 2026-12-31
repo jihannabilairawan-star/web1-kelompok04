@@ -1,10 +1,11 @@
-<!DOCTYPE html>  <!-- Pertemuan 2: HTML5 dan Semantic HTML -->
+<!DOCTYPE html>   <!-- Pertemuan 2: HTML5 dan Semantic HTML -->
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A.R.I.A. membantu menemukan koleksi buku dan lokasi rak perpustakaan Teknologi Informasi.">
+    <meta name="description" content="A.R.I.A. membantu menemukan koleksi buku dan lokasi rak perpustakaan program studi.">
     <title>Beranda | A.R.I.A. Perpustakaan</title>
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
     <style>             /* Pertemuan 5: CSS Dasar dan Selektor */
         * {
             box-sizing: border-box;
@@ -13,6 +14,7 @@
             height: 100%;
             margin: 0;
             padding: 0;
+            overflow-x: hidden;
         }
         body {
             font-family: Arial, sans-serif;
@@ -27,45 +29,23 @@
             flex-direction: column;
             min-height: 100vh;
         }
-        header {
-            background-color: #ffffff;
-            border-bottom: 1px solid #e5e7eb;
-            padding: 16px 30px;
-        }
-        nav {
+        .container-aria {
             max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
         .logo {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-        .logo img {
             height: 110px;
             margin-top: -30px;
             margin-bottom: -30px;
-            margin-right: 12px;
+            margin-right: 15px;
         }
-        .menu {
-            display: flex;
-            gap: 24px;
-        }
-        .menu a {
-            text-decoration: none;
-            color: #374151;
-            font-size: 14px;
-            font-weight: 500;
-            padding-bottom: 4px;
-        }
-        .menu a:hover,
-        .menu a[aria-current="page"] {
-            color: #1f4868;
+        .nav-link-aria {
+            color: #1e3a8a;
             font-weight: bold;
-            border-bottom: 2px solid #1f4868;
+        }
+        .nav-link-aria:hover,
+        .nav-link-aria.active {
+            color: #2563eb;
+            text-decoration: underline;
         }
         main {
             max-width: 1000px;
@@ -98,6 +78,7 @@
             font-size: 34px;
             line-height: 1.25;
             margin: 0 0 14px 0;
+            font-weight: bold;
         }
         .hero .subjudul {
             font-size: 15px;
@@ -129,6 +110,7 @@
         }
         .input-pencarian input {
             flex: 1;
+            min-width: 0;
             padding: 10px 14px;
             border: none;
             border-radius: 5px;
@@ -143,6 +125,7 @@
             font-size: 14px;
             font-weight: bold;
             cursor: pointer;
+            white-space: nowrap;
         }
         .input-pencarian button:hover {
             background-color: #e2e8f0;
@@ -184,6 +167,7 @@
             font-size: 24px;
             color: #ffffff;
             margin: 0 0 8px 0;
+            font-weight: bold;
         }
         .judul-section p {
             font-size: 14px;
@@ -209,6 +193,7 @@
             font-size: 16px;
             color: #1f4868;
             margin: 0 0 8px 0;
+            font-weight: bold;
         }
         .kartu p {
             font-size: 14px;
@@ -231,6 +216,10 @@
             font-size: 12px;
             color: #6b7280;
             font-weight: bold;
+        }
+        .tabel-wrapper {
+            width: 100%;
+            overflow-x: auto;
         }
         table {
             width: 100%;
@@ -274,41 +263,61 @@
         footer p {
             margin: 4px 0;
         }
-        footer a {
-            color: #1f4868;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        footer a:hover {
-            text-decoration: underline;
+        @media (max-width: 768px) {
+            main {
+                margin: 20px auto;
+                padding: 0 14px;
+            }
+            .hero {
+                padding: 36px 18px;
+                margin-bottom: 36px;
+            }
+            .hero h1 {
+                font-size: 26px;
+            }
+            .input-pencarian {
+                flex-direction: column;
+            }
+            .input-pencarian button {
+                width: 100%;
+            }
+            .kartu {
+                width: 100%;
+                min-width: 0;
+            }
+            th, td {
+                padding: 10px 12px;
+                font-size: 13px;
+            }
         }
     </style>
 </head>
 <body>
-    <header>
-        <!-- Pertemuan 7: Navigasi -->
-        <nav aria-label="Navigasi utama">
-            <a href="index.html" class="logo">
-                <img src="assets/img/Logo.png" alt="Logo A.R.I.A.">
-            </a>
-
-            <button type="button" class="tombol-menu" aria-expanded="false" aria-controls="menu-utama" hidden>
-                Menu
-            </button>
-
-            <div class="menu" id="menu-utama">
-                <a href="index.html" aria-current="page">Beranda</a>
-                <a href="tentang.html">Tentang</a>
-                <a href="katalog.html">Katalog</a>
-                <a href="kontak.html">Kontak</a>
+    <header class="bg-white border-bottom py-2 px-4">
+        <nav class="navbar navbar-expand-lg navbar-light p-0" aria-label="Navigasi utama">
+            <div class="container container-aria px-0">
+                <a class="navbar-brand p-0" href="index.html">
+                    <img src="assets/img/Logo.png" alt="Logo A.R.I.A." class="logo">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuUtama" aria-controls="menuUtama" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuUtama">
+                    <div class="navbar-nav ms-auto gap-lg-3">
+                        <a class="nav-link nav-link-aria active" aria-current="page" href="index.html">Beranda</a>
+                        <a class="nav-link nav-link-aria" href="tentang.html">Tentang</a>
+                        <a class="nav-link nav-link-aria" href="katalog.html">Katalog</a>
+                        <a class="nav-link nav-link-aria" href="kontak.html">Kontak</a>
+                    </div>
+                </div>
             </div>
         </nav>
     </header>
 
     <main>
-        <!-- Bagian Hero dan Form Pencarian -->
+        <!-- Hero dan pencarian -->
         <section class="hero">
-            <p class="label">PERPUSTAKAAN TEKNOLOGI INFORMASI</p>
+            <p class="label">PERPUSTAKAAN PROGRAM STUDI</p>
             <h1>Temukan Buku,<br>Mulai Petualangan Ilmu.</h1>
             <p class="subjudul">Asisten Rak &amp; Informasi Akademik</p>
             <p class="deskripsi">
@@ -355,7 +364,7 @@
             </div>
         </section>
 
-        <!-- Koleksi unggulan -->
+        <!-- Koleksi Unggulan -->
         <section class="bagian">
             <div class="judul-section">
                 <p class="label">KOLEKSI</p>
@@ -390,34 +399,37 @@
             </div>
         </section>
 
-        <!-- Jam buka -->
+        <!-- Jam buka perpustakaan -->
         <section class="bagian">
             <div class="judul-section">
                 <p class="label">KUNJUNGAN</p>
                 <h2>Jam Buka</h2>
             </div>
 
-            <table>
-                <caption>Jadwal layanan perpustakaan</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Hari</th>
-                        <th scope="col">Jam (WITA)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><th scope="row">Senin - Kamis</th><td>08.00 - 16.00</td></tr>
-                    <tr><th scope="row">Jumat</th><td>08.00 - 15.00</td></tr>
-                    <tr><th scope="row">Sabtu - Minggu</th><td>Tutup</td></tr>
-                </tbody>
-            </table>
+            <div class="tabel-wrapper">
+                <table>
+                    <caption>Jadwal layanan perpustakaan</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Hari</th>
+                            <th scope="col">Jam (WITA)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Senin - Kamis</th><td>08.00 - 16.00</td></tr>
+                        <tr><th scope="row">Jumat</th><td>08.00 - 15.00</td></tr>
+                        <tr><th scope="row">Sabtu - Minggu</th><td>Tutup</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2026 A.R.I.A.  Teknologi Informasi</p>
+        <p>&copy; 2026 A.R.I.A. Teknologi Informasi</p>
     </footer>
 
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/main.js"></script>
 </body>
 </html>
